@@ -5,14 +5,13 @@ import api from '../lib/api';
 export default function Posts() {
   const [posts, setPosts] = useState<any[]>([]);
 
-
-//req get da api: atualiza o array do estado
   useEffect(() => {
     api.get('/posts')
-
       .then(res => {
         console.log('Posts recebidos:', res.data);
-        setPosts(res.data);
+        // 👇 Ajuste conforme formato real da API:
+        const dados = Array.isArray(res.data) ? res.data : res.data.data;
+        setPosts(dados);
       })
       .catch(err => console.error('Erro ao buscar posts:', err));
   }, []);
@@ -23,7 +22,7 @@ export default function Posts() {
       <ul>
         {posts.map(p => (
           <li key={p.id}>
-           {p.content}
+            {p.conteudo}
           </li>
         ))}
       </ul>
