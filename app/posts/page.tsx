@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import api from '../lib/api';
+import api from '@/lib/api';
 
 export default function Posts() {
   const [posts, setPosts] = useState<any[]>([]);
@@ -18,7 +18,7 @@ export default function Posts() {
 
   return (
     <div>
-      <h1>Posts Públicos</h1>
+      <h1 className='font-bold'>Posts Públicos</h1>
       <ul>
         {posts.map(p => (
           <li key={p.id}>
